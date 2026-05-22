@@ -2,11 +2,14 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const DatabaseConnection = require('./config/database');
+const vehiclesRouter = require('./routes/vehicles');
 
 const app = express();
 
 app.use(cors({ origin: 'http://localhost:5173' }));
 app.use(express.json());
+
+app.use('/api/vehicles', vehiclesRouter);
 
 app.get('/api/health', (_req, res) => {
   const db = DatabaseConnection.getInstance();
