@@ -4,7 +4,9 @@ const mongoose = require("mongoose");
 let mongo;
 
 async function connect() {
-  mongo = await MongoMemoryServer.create();
+  mongo = await MongoMemoryServer.create({
+    instance: { launchTimeout: 60000 },
+  });
   const uri = mongo.getUri();
   process.env.MONGODB_URI = uri;
   await mongoose.connect(uri);
